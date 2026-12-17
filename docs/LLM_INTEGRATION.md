@@ -155,18 +155,24 @@ Check each one against the same checklist (section 6). Don't commit to one until
 - **Pros:** Possibly the best Hindi, Marathi and code-mixed understanding. Data stays in India.
 - **Check:** whether they offer a classification or structured-output API, uptime and support, data-retention terms, and pricing. Treat this as an option to evaluate, not a known fit.
 
-### Option 5: Other hosted models (OpenAI, AWS Bedrock, Azure)
+### Option 5: OpenAI GPT models (and AWS Bedrock / Azure)
 
-- Worth one quick look for completeness. Bedrock and Azure would add a second cloud account, which is extra work for a solo founder already on Firebase. Only pursue one if it clearly wins the evaluation or comes with credits.
+- **OpenAI is a real contender** (see section 4A): its GPT-6 models top some health benchmark tables. Include it in hand testing. It's a separate account and bill, and you'd need to check where data is processed and its retention terms.
+- Bedrock and Azure would add a second cloud account, which is extra work for a solo founder already on Firebase. Only pursue one if it clearly wins the evaluation or comes with credits.
 
 ### Option 6: Open model you host yourself (for example Gemma or Llama)
 
 - **Pros:** Full control, data never leaves your project.
 - **Cons:** You run and pay for a GPU server, handle updates and security, and quality on subtle risk is usually lower. **Not recommended for a solo, non-developer founder at this stage.** Keep it as a long-term option.
 
+### Option 7: A "medical" model (for example Google's MedGemma)
+
+- **What:** Open models trained on medical text, deployable on Vertex AI.
+- **Why it's not on the shortlist:** they're built for clinical questions (diagnosis, reports, images), not for spotting distress in everyday chat. Google itself says MedGemma isn't clinical-grade and usually needs extra training. I found no study testing it on mental-health crisis detection, and it would mean running your own server. Revisit only if a later study shows it's strong at this.
+
 ### Quick comparison (fill in as you test)
 
-| | Claude direct | Claude on Vertex | Gemini on Vertex | Indian provider | Other |
+| | Claude direct | Claude on Vertex | Gemini on Vertex | Indian provider | OpenAI GPT |
 |---|---|---|---|---|---|
 | Runs in India? | No (global/US) | No (Singapore/global at last check) | Yes, some models | Likely yes | ? |
 | Covered by credits you have? | | | | | |
@@ -179,6 +185,37 @@ Check each one against the same checklist (section 6). Don't commit to one until
 | No-training guarantee? | | | | | |
 | Retention period | | | | | |
 | Signed data processing terms available? | | | | | |
+
+---
+
+## 4A. Which LLM is "best" for this kind of health work? (research, December 2026)
+
+**Short answer: no single model is best, and Paathera's job isn't really a "medical" one.** Paathera needs a model that (1) spots risk in short, informal chat messages, (2) understands Hindi, Marathi and Hinglish, and (3) handles self-harm topics calmly without refusing. Public benchmarks only partly measure this, so your own test set (section 7) decides.
+
+### What the public evidence says
+
+| Evidence | What it measures | Who does well | How relevant to Paathera |
+|---|---|---|---|
+| **HealthBench** (and its Professional and Hard versions) | Doctor-style health conversations, graded against physician rubrics | Top three families are close. Claude Sonnet 5.5 and Claude Opus 5.5 lead some tables (scores reported by Anthropic); OpenAI's GPT-6 models lead others. Gemini models generally trail. Rankings change by version, grader and source | Medium. Shows general health judgement, not crisis detection or Indian languages |
+| **Mental-health crisis benchmarks**: mPACT (clinician role-plays), CRADLE Bench (crisis detection in posts), ordinal suicide-risk studies | Detecting and responding to suicide and self-harm risk | Claude and GPT score close at the top. In CRADLE Bench, Claude had the highest exact-match score, while Gemini had the best recall (caught the most). Older model versions were tested | **High.** Closest to triage. A common finding: all models handle clear risk better than subtle, indirect risk |
+| **Indian-language mental-health studies** | Depression or suicide signs in Hindi and other Indian languages | Very little published. I found **no study for Marathi**, and the Hindi work found used older non-LLM models | High relevance, **no answer**. Your Hindi, Marathi and Hinglish test messages are the only way to know |
+| **Medical-specialist models** (MedGemma) | Clinical question answering and medical images | Beat their own general base models, but no head-to-head with top models on mental health | Low. See Option 7 |
+| **Indian models** (Sarvam's 30B and 105B, February 2026) | General tasks, strong Indian-language support (company claims) | Company-reported numbers only, no mental-health results | Worth testing for language quality |
+
+### What that means for your shortlist
+
+Test these four, in this order:
+
+1. **Claude** (Haiku 5.5 for cheap triage, Sonnet 5.5 for summaries and drafts; also try Sonnet 5.5 for triage to see if it catches more). Strong on both health and crisis benchmarks. Can be billed through Google Cloud.
+2. **OpenAI GPT** (current GPT-6 models). Close to Claude on health benchmarks. Separate account.
+3. **Gemini** on Vertex AI. Trails on health benchmarks, but strong recall in one crisis study, can run **in Mumbai**, and is covered by Google startup credits.
+4. **Sarvam AI.** For Hindi and Marathi quality. Unproven on mental-health risk.
+
+Drop for now: medical-specialist models and self-hosted open models.
+
+**How to pick the winner:** don't go by benchmark position. Use section 7 and choose the model with the **highest recall on your high-risk Hindi, Marathi and Hinglish messages**, zero refusals, and acceptable false alarms. Use cost, privacy terms and data location only to break a tie.
+
+**Caveats:** many leaderboard numbers are reported by the companies that make the models, use different settings, and change every few months. Some pages I found list model names I couldn't confirm. Re-check before deciding, and record the date in section 9.
 
 ---
 
@@ -323,7 +360,8 @@ Work top to bottom. Each step is small enough for one or two free evenings. Tick
 **Stage 2: Hand testing (one provider per evening)**
 - [ ] 2.1 Claude (Anthropic console): Haiku 5.5, Sonnet 5.5, Opus 5.5 on 20 messages
 - [ ] 2.2 Gemini (Google AI Studio or Vertex console) on the same 20
-- [ ] 2.3 One Indian-language provider on the same 20
+- [ ] 2.3 OpenAI GPT (current GPT-6 model) on the same 20
+- [ ] 2.3b One Indian-language provider (Sarvam AI) on the same 20
 - [ ] 2.4 Drop any option that refuses, misreads Hinglish badly, or can't return clean JSON
 
 **Stage 3: Privacy check for the 2–3 survivors**
@@ -369,3 +407,13 @@ Re-verify these, since terms change.
 - Google for Startups Cloud Program, AI tier: cloud.google.com/startup/ai
 - Vertex AI generative AI data residency and regions: cloud.google.com/vertex-ai/generative-ai/docs/learn/data-residency
 - India Digital Personal Data Protection Act, 2023, and its rules: meity.gov.in
+
+Added December 2026 (section 4A):
+
+- HealthBench paper: arxiv.org/abs/2505.08775; leaderboards: benchlm.ai/benchmarks/healthbenchprofessional, llm-stats.com/benchmarks/healthbench
+- CRADLE Bench (crisis detection): arxiv.org/abs/2510.23845
+- mPACT mental-health chatbot benchmark (mpathic, May 2026): reported by Axios, 12 May 2026
+- VERA-MH suicide-risk evaluation validation: alphaxiv.org/abs/2602.05088
+- Multilingual LLM mental-health evaluation: arxiv.org/abs/2602.02440
+- MedGemma: research.google/blog/medgemma-our-most-capable-open-models-for-health-ai-development
+- Sarvam AI model launch (February 2026): Bloomberg, TechCrunch coverage
