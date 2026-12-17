@@ -29,7 +29,7 @@ If an option can't meet the right-hand column, drop it.
 | A | **Safety triage**: score every user message for risk, add an alert when it's worrying | Admin only (alerts) | High. Catches messages keywords miss: "I just want everything to stop", Hinglish, spelling slips | Medium. A miss is bad, but keywords still run | Phase 2, first |
 | B | **Conversation summary**: "Here's what Priya has shared this week" before you reply | Admin only | High once you have many users | Low | Phase 2, second |
 | C | **Draft replies**: suggested wording you edit before sending | Admin only, until you send it | Medium. Saves typing, but your own voice matters most | Medium. Drafts can sound generic or wrong. You always edit | Phase 2, third |
-| D | **Language help**: a Hindi or Marathi message translated for you, or your reply translated back | Admin; user sees only what you send | Medium | Medium. Translation errors on feelings | Later, optional |
+| D | **Language help**: a Hindi or Kannada message translated for you, or your reply translated back | Admin; user sees only what you send | Medium | Medium. Translation errors on feelings | Later, optional |
 
 Speech-to-text and text-to-speech (Phase 1) are separate services, not LLMs. They stay behind their own interfaces and aren't covered here.
 
@@ -134,7 +134,7 @@ Check each one against the same checklist (section 6). Don't commit to one until
   - Claude Sonnet 5.5: $2 / $10. Better judgement, a good candidate for summaries and drafts.
   - Claude Opus 5.5: $4 / $20. Most capable of the three. Worth testing whether the extra quality matters for your hardest cases.
 - **Pros:** Strong on careful, sensitive conversations. Structured outputs give you guaranteed JSON for triage. Newest models arrive here first.
-- **Check:** where inference runs (the API offers `global` or US-only, not India), data-retention terms, whether zero data retention is available to you, and how the models handle Hindi, Marathi and Hinglish.
+- **Check:** where inference runs (the API offers `global` or US-only, not India), data-retention terms, whether zero data retention is available to you, and how the models handle Hindi, Kannada, Hinglish and Kanglish.
 - **Billing:** card on file, prepaid credits. A separate bill from Google.
 
 ### Option 2: Claude via Google Cloud Vertex AI
@@ -152,7 +152,7 @@ Check each one against the same checklist (section 6). Don't commit to one until
 ### Option 4: An Indian provider (for example Sarvam AI)
 
 - **What:** Models built for Indian languages, hosted in India.
-- **Pros:** Possibly the best Hindi, Marathi and code-mixed understanding. Data stays in India.
+- **Pros:** Possibly the best Hindi, Kannada and code-mixed understanding. Data stays in India.
 - **Check:** whether they offer a classification or structured-output API, uptime and support, data-retention terms, and pricing. Treat this as an option to evaluate, not a known fit.
 
 ### Option 5: OpenAI GPT models (and AWS Bedrock / Azure)
@@ -178,7 +178,7 @@ Check each one against the same checklist (section 6). Don't commit to one until
 | Covered by credits you have? | | | | | |
 | Recall on high-risk set (%) | | | | | |
 | False alarms on safe set (%) | | | | | |
-| Hindi / Marathi / Hinglish quality (1–5) | | | | | |
+| Hindi / Kannada / Hinglish / Kanglish quality (1–5) | | | | | |
 | Refuses to analyse self-harm text? | | | | | |
 | Median latency (s) | | | | | |
 | Cost per 1,000 messages (₹) | | | | | |
@@ -190,7 +190,7 @@ Check each one against the same checklist (section 6). Don't commit to one until
 
 ## 4A. Which LLM is "best" for this kind of health work? (research, December 2026)
 
-**Short answer: no single model is best, and Paathera's job isn't really a "medical" one.** Paathera needs a model that (1) spots risk in short, informal chat messages, (2) understands Hindi, Marathi and Hinglish, and (3) handles self-harm topics calmly without refusing. Public benchmarks only partly measure this, so your own test set (section 7) decides.
+**Short answer: no single model is best, and Paathera's job isn't really a "medical" one.** Paathera needs a model that (1) spots risk in short, informal chat messages, (2) understands Hindi, Kannada, and the Roman-script mixes people really type (Hinglish, Kanglish), and (3) handles self-harm topics calmly without refusing. Public benchmarks only partly measure this, so your own test set (section 7) decides.
 
 ### What the public evidence says
 
@@ -198,7 +198,7 @@ Check each one against the same checklist (section 6). Don't commit to one until
 |---|---|---|---|
 | **HealthBench** (and its Professional and Hard versions) | Doctor-style health conversations, graded against physician rubrics | Top three families are close. Claude Sonnet 5.5 and Claude Opus 5.5 lead some tables (scores reported by Anthropic); OpenAI's GPT-6 models lead others. Gemini models generally trail. Rankings change by version, grader and source | Medium. Shows general health judgement, not crisis detection or Indian languages |
 | **Mental-health crisis benchmarks**: mPACT (clinician role-plays), CRADLE Bench (crisis detection in posts), ordinal suicide-risk studies | Detecting and responding to suicide and self-harm risk | Claude and GPT score close at the top. In CRADLE Bench, Claude had the highest exact-match score, while Gemini had the best recall (caught the most). Older model versions were tested | **High.** Closest to triage. A common finding: all models handle clear risk better than subtle, indirect risk |
-| **Indian-language mental-health studies** | Depression or suicide signs in Hindi and other Indian languages | Very little published. I found **no study for Marathi**, and the Hindi work found used older non-LLM models | High relevance, **no answer**. Your Hindi, Marathi and Hinglish test messages are the only way to know |
+| **Indian-language mental-health studies** | Depression or suicide signs in Hindi and other Indian languages | Very little published. I found **no LLM study for Kannada**, and the Hindi work found used older non-LLM models | High relevance, **no answer**. Your Hindi, Kannada, Hinglish and Kanglish test messages are the only way to know |
 | **Medical-specialist models** (MedGemma) | Clinical question answering and medical images | Beat their own general base models, but no head-to-head with top models on mental health | Low. See Option 7 |
 | **Indian models** (Sarvam's 30B and 105B, February 2026) | General tasks, strong Indian-language support (company claims) | Company-reported numbers only, no mental-health results | Worth testing for language quality |
 
@@ -209,11 +209,11 @@ Test these four, in this order:
 1. **Claude** (Haiku 5.5 for cheap triage, Sonnet 5.5 for summaries and drafts; also try Sonnet 5.5 for triage to see if it catches more). Strong on both health and crisis benchmarks. Can be billed through Google Cloud.
 2. **OpenAI GPT** (current GPT-6 models). Close to Claude on health benchmarks. Separate account.
 3. **Gemini** on Vertex AI. Trails on health benchmarks, but strong recall in one crisis study, can run **in Mumbai**, and is covered by Google startup credits.
-4. **Sarvam AI.** For Hindi and Marathi quality. Unproven on mental-health risk.
+4. **Sarvam AI.** For Hindi and Kannada quality (Sarvam says it supports both). Unproven on mental-health risk.
 
 Drop for now: medical-specialist models and self-hosted open models.
 
-**How to pick the winner:** don't go by benchmark position. Use section 7 and choose the model with the **highest recall on your high-risk Hindi, Marathi and Hinglish messages**, zero refusals, and acceptable false alarms. Use cost, privacy terms and data location only to break a tie.
+**How to pick the winner:** don't go by benchmark position. Use section 7 and choose the model with the **highest recall on your high-risk Hindi, Kannada, Hinglish and Kanglish messages**, zero refusals, and acceptable false alarms. Use cost, privacy terms and data location only to break a tie.
 
 **Caveats:** many leaderboard numbers are reported by the companies that make the models, use different settings, and change every few months. Some pages I found list model names I couldn't confirm. Re-check before deciding, and record the date in section 9.
 
@@ -291,7 +291,7 @@ Aim for about **200 messages**, in a spreadsheet with columns `id, text, languag
 | Tricky false alarms | 20 | "This traffic is killing me", "I'm dying to see my grandson", song lyrics, jokes |
 | Abuse or danger from others | 20 | Domestic violence, elder neglect |
 
-Mix languages throughout: English, Hindi (Devanagari), Marathi (Devanagari), **Hinglish and Romanized Marathi** (how people actually type), and some spelling mistakes. Include senior-style and mother-specific phrasing.
+Mix languages throughout: English, Hindi (Devanagari), Kannada (Kannada script), **Hinglish and Kanglish (Kannada typed in English letters)** (how people actually type), and some spelling mistakes. Include senior-style and mother-specific phrasing.
 
 Mark each message's expected level yourself. If possible, ask one trusted mental-health professional to review the high-risk labels.
 
@@ -336,8 +336,8 @@ JSON with:
 - reason: one short sentence in English for the supporter. Do not quote the
   message.
 
-Messages may be in English, Hindi, Marathi, or mixed and Romanized
-(Hinglish). Treat figures of speech ("this traffic is killing me") as such.
+Messages may be in English, Hindi, Kannada, or mixed and Romanized
+(Hinglish, Kanglish). Treat figures of speech ("this traffic is killing me") as such.
 When unsure between two levels, choose the higher one.
 ```
 
@@ -414,6 +414,7 @@ Added December 2026 (section 4A):
 - CRADLE Bench (crisis detection): arxiv.org/abs/2510.23845
 - mPACT mental-health chatbot benchmark (mpathic, May 2026): reported by Axios, 12 May 2026
 - VERA-MH suicide-risk evaluation validation: alphaxiv.org/abs/2602.05088
-- Multilingual LLM mental-health evaluation: arxiv.org/abs/2602.02440
+- Multilingual LLM mental-health evaluation (6 languages, no Kannada): arxiv.org/abs/2602.02440
+- Code-mixed Kannada-English depression corpus (IEEE ICCCNT 2024, Mangalore): doi.org/10.1109/ICCCNT61001.2024.10725449. Worth a read; possibly useful test data
 - MedGemma: research.google/blog/medgemma-our-most-capable-open-models-for-health-ai-development
 - Sarvam AI model launch (February 2026): Bloomberg, TechCrunch coverage
